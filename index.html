@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Recharge App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #020617, #020617);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 14px;
+    color: #cbd5f5;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.share-btn {
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    color: #000;
+    font-weight: bold;
+}
+
+.locked {
+    background: #1f2933;
+    color: #94a3b8;
+}
+
+.unlocked {
+    background: linear-gradient(90deg, #facc15, #fde047);
+    color: #000;
+    font-weight: bold;
+}
+
+.stats {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #a5b4fc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔥 Free Recharge App 🔥</h2>
+    <p>Share this site on WhatsApp to unlock the app.</p>
+
+    <button class="share-btn" onclick="shareNow()">
+        Share on WhatsApp
+    </button>
+
+    <button id="unlockBtn" class="locked" disabled onclick="openApp()">
+        Get Free Recharge App 🔒
+    </button>
+
+    <div class="stats" id="claimCounter">
+        1,247 users claimed today
+    </div>
+</div>
+
+<script>
+let hasShared = localStorage.getItem("hasShared") === "true";
+let waitingForReturn = false;
+
+const unlockBtn = document.getElementById("unlockBtn");
+
+function unlockApp() {
+    unlockBtn.disabled = false;
+    unlockBtn.className = "unlocked";
+    unlockBtn.innerText = "Get Free Recharge App 🚀";
+}
+
+function shareNow() {
+    waitingForReturn = true;
+
+    const link = window.location.href;
+    const msg = `🔥 Free Recharge App 🔥\nUnlock yours now:\n${link}`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+window.addEventListener("focus", () => {
+    if (waitingForReturn && !hasShared) {
+        hasShared = true;
+        localStorage.setItem("hasShared", "true");
+        unlockApp();
+    }
+});
+
+if (hasShared) {
+    unlockApp();
+}
+
+// Fake live counter
+let counter = 1247;
+setInterval(() => {
+    counter += Math.floor(Math.random() * 3);
+    document.getElementById("claimCounter").innerText =
+        counter.toLocaleString() + " users claimed today";
+}, 4000);
+
+function openApp() {
+    window.location.href = "https://gplinks.co/orjzg2";
+}
+</script>
+
+</body>
+</html>
